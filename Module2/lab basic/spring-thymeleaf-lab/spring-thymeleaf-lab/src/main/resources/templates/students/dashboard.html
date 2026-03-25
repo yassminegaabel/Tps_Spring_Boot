@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Dashboard Statistiques</title>
+    <style>
+        .container { max-width: 600px; margin: auto; text-align: center; }
+        .card { border: 1px solid #ddd; padding: 20px; border-radius: 8px; background: #f9f9f9; }
+        ul { list-style: none; padding: 0; }
+        li { padding: 10px; border-bottom: 1px solid #eee; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Dashboard des Étudiants</h1>
+        <div class="card">
+            <h2>Total d'étudiants : <span th:text="${total}">0</span></h2>
+            <h3>Étudiants par filière :</h3>
+            <ul>
+                <li th:each="entry : ${stats}">
+                    <strong th:text="${entry.key}">Filière</strong> : 
+                    <span th:text="${entry.value}">0</span> étudiant(s)
+                </li>
+            </ul>
+        </div>
+        <br>
+        <a th:href="@{/students/list}">Retour à la liste</a>
+    </div>
+</body>
+</html>

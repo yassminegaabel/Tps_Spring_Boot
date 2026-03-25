@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="fragments/layout :: layout(~{::title}, ~{::main})">
+<head>
+    <title>Students - Student Portal</title>
+</head>
+<body>
+<main>
+    <h2>Students List</h2>
+    
+    <div class="d-flex justify-content-between mb-3">
+        <a th:href="@{/students/new}" class="btn btn-primary">Add New Student</a>
+        
+        <form th:action="@{/students}" method="get" class="d-flex w-50">
+            <input type="text" name="keyword" th:value="${keyword}" class="form-control me-2" placeholder="Search name or course...">
+            <button class="btn btn-outline-primary" type="submit">Search</button>
+        </form>
+    </div>
+
+    <div class="mb-3">
+        <span class="me-2">Sort by:</span>
+        <a th:href="@{/students(keyword=${keyword}, field='name', page=${currentPage})}" class="btn btn-sm btn-outline-secondary">Name</a>
+        <a th:href="@{/students(keyword=${keyword}, field='age', page=${currentPage})}" class="btn btn-sm btn-outline-secondary">Age</a>
+    </div>
+
+    <div th:if="${#lists.isEmpty(students)}" class="alert alert-info">No students found.</div>
+
+    <div th:unless="${#lists.isEmpty(students)}">
+        <table class="table table-striped table-hover shadow-sm">
+            <thead class="table-dark">
+                <tr>
+                    <th>Name</th>
+                    <th>Age</th>
+                    <th>Course</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="student : ${students}">
+                    <td th:text="${student.name}"></td>
+                    <td th:text="${student.age}"></td>
+                    <td th:text="${student.course}"></td>
+                    <td>
+                        <a th:href="@{/students/edit/{id}(id=${student.id})}" class="btn btn-sm btn-warning">Edit</a>
+                        <a th:href="@{/students/delete/{id}(id=${student.id})}" class="btn btn-sm btn-danger" onclick="return confirm('Delete?')">Delete</a>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <nav th:if="${totalPages > 0}">
+            <ul class="pagination justify-content-center">
+                <li class="page-item" th:each="i : ${#numbers.sequence(0, totalPages - 1)}" th:classappend="${i == currentPage} ? 'active'">
+                    <a class="page-link" th:href="@{/students(keyword=${keyword}, field=${field}, page=${i})}" th:text="${i + 1}"></a>
+                </li>
+            </ul>
+        </nav>
+    </div>
+</main>
+</body>
+</html>

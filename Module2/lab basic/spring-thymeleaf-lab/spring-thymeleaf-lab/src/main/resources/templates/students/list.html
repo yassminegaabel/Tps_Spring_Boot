@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Liste des Étudiants</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}"> <style>
+        .container { max-width: 900px; margin: auto; font-family: Arial; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { border: 1px solid #ddd; padding: 10px; text-align: left; }
+        .btn { padding: 5px 10px; text-decoration: none; border-radius: 3px; }
+        .btn-edit { background: #f1c40f; color: black; }
+        .btn-delete { background: #e74c3c; color: white; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Liste des Étudiants</h1>
+        
+        <form th:action="@{/students/list}" method="get" style="margin-bottom: 20px;">
+            <input type="text" name="keyword" placeholder="Chercher par nom..." />
+            <button type="submit">Rechercher</button>
+            <a th:href="@{/students/list}">Effacer</a>
+        </form>
+
+        <a th:href="@{/students/register}" style="background:#3498db; color:white; padding:10px; text-decoration:none;">Ajouter un étudiant</a>
+        <a th:href="@{/students/dashboard}" style="margin-left:10px;">Voir Dashboard</a>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Nom</th>
+                    <th>Email</th>
+                    <th>Filière</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="student, iterStat : ${students}">
+                    <td th:text="${student.name}"></td>
+                    <td th:text="${student.email}"></td>
+                    <td th:text="${student.major}"></td>
+                    <td>
+                        <a th:href="@{/students/edit/{id}(id=${iterStat.index})}" class="btn btn-edit">Modifier</a>
+                        <a th:href="@{/students/delete/{id}(id=${iterStat.index})}" class="btn btn-delete" 
+                           onclick="return confirm('Supprimer cet étudiant ?')">Supprimer</a>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>
